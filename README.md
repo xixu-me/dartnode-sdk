@@ -1,5 +1,9 @@
 # @xixu-me/dartnode-sdk
 
+[![npm version](https://img.shields.io/npm/v/%40xixu-me%2Fdartnode-sdk)](https://www.npmjs.com/package/@xixu-me/dartnode-sdk)
+[![CI](https://github.com/xixu-me/dartnode-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/xixu-me/dartnode-sdk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/xixu-me/dartnode-sdk/blob/main/LICENSE)
+
 A production-grade, zero-dependency TypeScript SDK for the [DartNode REST API v1](https://dartnode.com/developers/api). Built as a standalone core library designed to power CLIs, web dashboards, and infrastructure automation.
 
 ## Features
