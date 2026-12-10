@@ -32,8 +32,8 @@ const client = new DartNode({
 const account = await client.account.get();
 console.log(`Hello, ${account.first_name} ${account.last_name}!`);
 
-// Stream every active VM across all pages
-for await (const vm of client.compute.list({ status: 'active' })) {
+// Stream every VM across all pages
+for await (const vm of client.compute.list()) {
   console.log(`${vm.id}: ${vm.hostname} (${vm.status}) - ${vm.primary_ip}`);
 }
 

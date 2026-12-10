@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20, 22, 24]
+        node-version: [22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,3 +23,25 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify
+      - if: matrix.node-version == 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  runtime-node20:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Smoke-test ESM & CJS bundles on Node 20
+        run: |
+          node -e "const sdk = require('./dist/index.cjs'); if (typeof sdk.DartNode !== 'function') process.exit(1);"
+          node --input-type=module -e "import { DartNode, DartNodeOAuth, constructWebhookEvent } from './dist/index.js'; if (typeof DartNode !== 'function' || typeof DartNodeOAuth !== 'function' || typeof constructWebhookEvent !== 'function') process.exit(1);"
