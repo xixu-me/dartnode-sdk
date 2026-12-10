@@ -26,8 +26,8 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          if npm view "dartnode-sdk@${VERSION}" version >/dev/null 2>&1; then
-            echo "dartnode-sdk@${VERSION} is already published on npm; skipping."
+          if npm view "@xixu-me/dartnode-sdk@${VERSION}" version >/dev/null 2>&1; then
+            echo "@xixu-me/dartnode-sdk@${VERSION} is already published on npm; skipping."
             exit 0
           fi
           npm publish --provenance --access public

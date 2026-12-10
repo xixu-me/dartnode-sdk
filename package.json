@@ -1,5 +1,5 @@
 {
-  "name": "dartnode-sdk",
+  "name": "@xixu-me/dartnode-sdk",
   "version": "1.0.0",
   "description": "Production-grade, fully typed TypeScript SDK for the DartNode REST API (v1): compute, power, console, config, networking/rDNS, billing, deploy, webhooks and OAuth 2.0.",
   "keywords": [

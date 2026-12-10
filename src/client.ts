@@ -51,7 +51,7 @@ function isBrowser(): boolean {
  * DartNode API client.
  *
  * ```ts
- * import { DartNode } from 'dartnode-sdk';
+ * import { DartNode } from '@xixu-me/dartnode-sdk';
  *
  * const client = new DartNode({ apiKey: process.env.DARTNODE_API_TOKEN });
  * const account = await client.account.get();

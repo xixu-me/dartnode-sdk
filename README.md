@@ -1,4 +1,4 @@
-# dartnode-sdk
+# @xixu-me/dartnode-sdk
 
 A production-grade, zero-dependency TypeScript SDK for the [DartNode REST API v1](https://dartnode.com/developers/api). Built as a standalone core library designed to power CLIs, web dashboards, and infrastructure automation.
 
@@ -13,7 +13,7 @@ A production-grade, zero-dependency TypeScript SDK for the [DartNode REST API v1
 ## Installation
 
 ```bash
-npm install dartnode-sdk
+npm install @xixu-me/dartnode-sdk
 ```
 
 Requires **Node.js >= 20** (or any runtime providing `fetch` and `crypto.subtle`).
@@ -21,7 +21,7 @@ Requires **Node.js >= 20** (or any runtime providing `fetch` and `crypto.subtle`
 ## Quick Start
 
 ```ts
-import { DartNode } from 'dartnode-sdk';
+import { DartNode } from '@xixu-me/dartnode-sdk';
 
 // Reads `DARTNODE_API_TOKEN` automatically if `apiKey` is omitted
 const client = new DartNode({
@@ -210,7 +210,7 @@ All SDK errors extend `DartNodeError`, and API errors map to specific subclasses
 Verify incoming deliveries (`X-DartNode-Signature`, `X-DartNode-Timestamp`) using Web Crypto HMAC-SHA256 with constant-time comparison and 5-minute replay protection:
 
 ```ts
-import { constructWebhookEvent, WebhookVerificationError } from 'dartnode-sdk';
+import { constructWebhookEvent, WebhookVerificationError } from '@xixu-me/dartnode-sdk';
 
 // Pass the raw request body (string | Uint8Array | ArrayBuffer), never re-serialized JSON
 try {
@@ -233,7 +233,7 @@ try {
 ### OAuth 2.0
 
 ```ts
-import { DartNode, DartNodeOAuth } from 'dartnode-sdk';
+import { DartNode, DartNodeOAuth } from '@xixu-me/dartnode-sdk';
 
 const oauth = new DartNodeOAuth({
   clientId: process.env.DARTNODE_OAUTH_CLIENT_ID!,
