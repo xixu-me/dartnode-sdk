@@ -13,17 +13,15 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           registry-url: 'https://registry.npmjs.org'
-          cache: npm
+          package-manager-cache: false
       - run: npm ci
       - run: npm run verify
-      - name: Publish to npm if not already published
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish to npm via OIDC Trusted Publishing
         run: |
           VERSION=$(node -p "require('./package.json').version")
           if npm view "@xixu-me/dartnode-sdk@${VERSION}" version >/dev/null 2>&1; then
