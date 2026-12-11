@@ -74,9 +74,7 @@ export function createProgram(
 
   program
     .name('dartnode')
-    .description(
-      'Official-grade TypeScript CLI for DartNode Cloud (powered by @xixu-me/dartnode-sdk)',
-    )
+    .description('Official-grade TypeScript CLI for DartNode Cloud (powered by @dartnode/sdk)')
     .version(CLI_VERSION, '-V, --version', 'Display CLI version')
     .option('-p, --profile <name>', 'Configuration profile to use (env: DARTNODE_PROFILE)')
     .option('--token <token>', 'Override API Bearer token for this command')

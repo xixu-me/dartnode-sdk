@@ -1,9 +1,5 @@
 import { Command } from 'commander';
-import {
-  POWER_ACTIONS,
-  type ComputeInstanceSummary,
-  type PowerAction,
-} from '@xixu-me/dartnode-sdk';
+import { POWER_ACTIONS, type ComputeInstanceSummary, type PowerAction } from '@dartnode/sdk';
 import { parsePositiveInt, type CliContext } from '../context.js';
 import { CliError, ExitCode } from '../errors.js';
 import { formatOs, formatStatus, renderKeyValue, renderTable } from '../output/format.js';

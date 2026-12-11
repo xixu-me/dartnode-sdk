@@ -2,7 +2,7 @@
  * Deploy workflow: inspect plans/regions/OS templates, estimate cost,
  * deploy a new VM, wait until running, and set reverse DNS.
  */
-import { DartNode, PaymentRequiredError } from '@xixu-me/dartnode-sdk';
+import { DartNode, PaymentRequiredError } from '@dartnode/sdk';
 
 async function main() {
   const client = new DartNode({ apiKey: process.env.DARTNODE_API_TOKEN });

@@ -1,0 +1,39 @@
+name: Release @dartnode/sdk
+
+on:
+  push:
+    tags:
+      - 'sdk-v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - run: npm ci
+      - name: Verify tag matches package version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#sdk-v}"
+          PKG_VERSION=$(node -p "require('./packages/sdk/package.json').version")
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "Tag version ($TAG_VERSION) does not match packages/sdk/package.json ($PKG_VERSION)."
+            exit 1
+          fi
+      - run: npm run verify -w @dartnode/sdk
+      - name: Publish @dartnode/sdk to npm via OIDC Trusted Publishing
+        run: |
+          VERSION=$(node -p "require('./packages/sdk/package.json').version")
+          if npm view "@dartnode/sdk@${VERSION}" version >/dev/null 2>&1; then
+            echo "@dartnode/sdk@${VERSION} is already published on npm; skipping."
+            exit 0
+          fi
+          npm publish -w @dartnode/sdk --provenance --access public

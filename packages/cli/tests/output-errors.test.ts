@@ -17,7 +17,7 @@ import {
   RateLimitError,
   WaitTimeoutError,
   WebhookVerificationError,
-} from '@xixu-me/dartnode-sdk';
+} from '@dartnode/sdk';
 import {
   CLI_VERSION,
   CliContext,

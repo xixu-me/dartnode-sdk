@@ -10,7 +10,7 @@
  *   DARTNODE_OAUTH_CODE=dnc_... \
  *   node examples/oauth-flow.ts
  */
-import { DartNode, DartNodeOAuth, type OAuthTokens } from '@xixu-me/dartnode-sdk';
+import { DartNode, DartNodeOAuth, type OAuthTokens } from '@dartnode/sdk';
 
 async function oauthExample() {
   const oauth = new DartNodeOAuth({

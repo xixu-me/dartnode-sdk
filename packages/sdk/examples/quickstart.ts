@@ -4,7 +4,7 @@
  * Run (after `npm run build`):
  *   DARTNODE_API_TOKEN=dnt_... node examples/quickstart.ts
  */
-import { DartNode, DartNodeAPIError } from '@xixu-me/dartnode-sdk';
+import { DartNode, DartNodeAPIError } from '@dartnode/sdk';
 
 async function main() {
   const client = new DartNode({

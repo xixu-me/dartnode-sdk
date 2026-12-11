@@ -18,7 +18,7 @@ import {
   RateLimitError,
   WaitTimeoutError,
   WebhookVerificationError,
-} from '@xixu-me/dartnode-sdk';
+} from '@dartnode/sdk';
 
 /** Standardized CLI exit codes for shell scripting and CI automation. */
 export const ExitCode = Object.freeze({

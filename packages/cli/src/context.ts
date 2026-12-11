@@ -7,7 +7,7 @@ import {
   type Hooks,
   type OAuthClientOptions,
   type OAuthTokens,
-} from '@xixu-me/dartnode-sdk';
+} from '@dartnode/sdk';
 import {
   ConfigStore,
   DEFAULT_PROFILE,
@@ -79,7 +79,7 @@ async function readStreamToBytes(stdin: ReadableStdinLike): Promise<Uint8Array> 
 
 /**
  * Shared execution context passed to every command handler.
- * Guarantees ALL API operations flow strictly through `@xixu-me/dartnode-sdk`.
+ * Guarantees ALL API operations flow strictly through `@dartnode/sdk`.
  */
 export class CliContext {
   readonly stdin: ReadableStdinLike;
@@ -303,7 +303,7 @@ export class CliContext {
   }
 
   /**
-   * Constructs a fully configured `@xixu-me/dartnode-sdk` client.
+   * Constructs a fully configured `@dartnode/sdk` client.
    * Supports both static Service Keys and auto-refreshing OAuth profiles.
    */
   createClient(

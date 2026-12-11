@@ -1,5 +1,5 @@
 /**
- * Programmatic entry point for `@xixu-me/dartnode-cli`.
+ * Programmatic entry point for `@dartnode/cli`.
  *
  * @packageDocumentation
  */

@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import type { HttpMethod, QueryParams } from '@xixu-me/dartnode-sdk';
+import type { HttpMethod, QueryParams } from '@dartnode/sdk';
 import type { CliContext } from '../context.js';
 import { CliError, ExitCode } from '../errors.js';
 

@@ -5,7 +5,7 @@ import {
   computeWebhookSignature,
   WEBHOOK_EVENT_TYPES,
   type WebhookEventSubscription,
-} from '@xixu-me/dartnode-sdk';
+} from '@dartnode/sdk';
 import { parseNonNegativeInt, type CliContext } from '../context.js';
 import { CliError, ExitCode } from '../errors.js';
 import { renderKeyValue, renderTable } from '../output/format.js';

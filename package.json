@@ -1,20 +1,9 @@
 {
-  "name": "@xixu-me/dartnode-sdk",
-  "version": "1.0.1",
-  "description": "Production-grade, fully typed TypeScript SDK for the DartNode REST API (v1): compute, power, console, config, networking/rDNS, billing, deploy, webhooks and OAuth 2.0.",
-  "keywords": [
-    "dartnode",
-    "sdk",
-    "api",
-    "vps",
-    "cloud",
-    "compute",
-    "typescript",
-    "rest"
-  ],
+  "name": "dartnode-monorepo",
+  "private": true,
+  "description": "Monorepo for @dartnode/sdk and @dartnode/cli.",
   "license": "MIT",
   "author": "xixu-me",
-  "homepage": "https://github.com/xixu-me/dartnode-sdk#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/xixu-me/dartnode-sdk.git"
@@ -22,49 +11,26 @@
   "bugs": {
     "url": "https://github.com/xixu-me/dartnode-sdk/issues"
   },
-  "type": "module",
-  "sideEffects": false,
   "engines": {
-    "node": ">=20"
+    "node": ">=20.17.0"
   },
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      }
-    },
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "dist",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE"
+  "workspaces": [
+    "packages/*"
   ],
   "scripts": {
-    "build": "tsup",
-    "clean": "node -e \"const fs = require('node:fs'); fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('coverage', { recursive: true, force: true });\"",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
-    "lint": "eslint .",
+    "build": "npm run build -w @dartnode/sdk && npm run build -w @dartnode/cli",
+    "build:sdk": "npm run build -w @dartnode/sdk",
+    "build:cli": "npm run build -w @dartnode/sdk && npm run build -w @dartnode/cli",
+    "clean": "npm run clean -w @dartnode/sdk && npm run clean -w @dartnode/cli",
+    "typecheck": "npm run build -w @dartnode/sdk && npm run typecheck -w @dartnode/sdk && npm run typecheck -w @dartnode/cli",
+    "lint": "npm run lint -w @dartnode/sdk && npm run lint -w @dartnode/cli",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "check:package": "publint && attw --pack .",
-    "verify": "npm run format:check && npm run typecheck && npm run lint && npm run test:coverage && npm run build && npm run check:package",
-    "prepublishOnly": "npm run verify"
-  },
-  "publishConfig": {
-    "access": "public"
+    "test": "npm run build -w @dartnode/sdk && npm run test -w @dartnode/sdk && npm run test -w @dartnode/cli",
+    "test:coverage": "npm run build -w @dartnode/sdk && npm run test:coverage -w @dartnode/sdk && npm run test:coverage -w @dartnode/cli",
+    "verify:sdk": "npm run verify -w @dartnode/sdk",
+    "verify:cli": "npm run build -w @dartnode/sdk && npm run verify -w @dartnode/cli",
+    "verify": "npm run format:check && npm run verify:sdk && npm run verify -w @dartnode/cli"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",

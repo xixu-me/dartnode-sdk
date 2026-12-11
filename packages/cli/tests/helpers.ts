@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { FetchLike } from '@xixu-me/dartnode-sdk';
+import type { FetchLike } from '@dartnode/sdk';
 import { ConfigStore } from '../src/config/store.js';
 import type { PromptAdapter } from '../src/prompts.js';
 import { runCli } from '../src/program.js';

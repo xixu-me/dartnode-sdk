@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { DEFAULT_BASE_URL, getTokenType, redactToken } from '@xixu-me/dartnode-sdk';
+import { DEFAULT_BASE_URL, getTokenType, redactToken } from '@dartnode/sdk';
 import { assertValidProfileName, validateBaseUrl } from '../config/store.js';
 import type { CliContext } from '../context.js';
 import { CliError, ExitCode } from '../errors.js';

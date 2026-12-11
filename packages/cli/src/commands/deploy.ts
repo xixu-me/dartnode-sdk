@@ -5,7 +5,7 @@ import {
   type DartNode,
   type DeployEstimate,
   type DeployParams,
-} from '@xixu-me/dartnode-sdk';
+} from '@dartnode/sdk';
 import { parseNonNegativeInt, parsePositiveInt, type CliContext } from '../context.js';
 import { CliError, ExitCode } from '../errors.js';
 import { formatStatus, renderKeyValue, renderTable } from '../output/format.js';

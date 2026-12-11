@@ -15,7 +15,7 @@ import {
   redactToken,
   type OAuthTokens,
   type RateLimitStrategy,
-} from '@xixu-me/dartnode-sdk';
+} from '@dartnode/sdk';
 import { CliError, ExitCode } from '../errors.js';
 
 export type OutputFormat = 'table' | 'json' | 'quiet';

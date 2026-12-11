@@ -5,7 +5,7 @@
     "noEmit": true,
     "types": ["node"],
     "paths": {
-      "@xixu-me/dartnode-sdk": ["./src/index.ts"]
+      "@dartnode/sdk": ["./src/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "tests/**/*.ts", "examples/**/*.ts"]

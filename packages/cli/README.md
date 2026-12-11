@@ -1,10 +1,14 @@
-# @xixu-me/dartnode-cli
+# @dartnode/cli
 
-Official-grade, interactive & automation-ready TypeScript CLI (`dartnode`) for DartNode Cloud — built directly on [`@xixu-me/dartnode-sdk`](https://www.npmjs.com/package/@xixu-me/dartnode-sdk).
+[![npm version](https://img.shields.io/npm/v/%40dartnode%2Fcli)](https://www.npmjs.com/package/@dartnode/cli)
+[![CI](https://github.com/xixu-me/dartnode-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/xixu-me/dartnode-sdk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/xixu-me/dartnode-sdk/blob/main/LICENSE)
+
+Official-grade, interactive & automation-ready TypeScript CLI (`dartnode`) for DartNode Cloud — built directly on [`@dartnode/sdk`](https://www.npmjs.com/package/@dartnode/sdk).
 
 ## Features
 
-- **100% SDK-backed** — Every API request, OAuth grant, retry, rate-limit window, pagination loop, and webhook signature check runs through `@xixu-me/dartnode-sdk`.
+- **100% SDK-backed** — Every API request, OAuth grant, retry, rate-limit window, pagination loop, and webhook signature check runs through `@dartnode/sdk`.
 - **Full DartNode API v1 coverage** — `account`, `compute` (power, VNC console, config, hostname, reinstall, password reset, polling), `network` (IPs & rDNS), `billing` (balance & invoices), `deploy` (catalog, cost estimate, interactive deploy wizard), `webhooks` (CRUD + offline sign/verify), `oauth` (consent URLs, token exchange/refresh), and `api` escape hatch.
 - **Secure multi-environment profiles** — Cross-platform config storage (`0o600` permissions on POSIX; XDG on Linux/macOS, `%APPDATA%` on Windows), profile switching (`--profile` / `DARTNODE_PROFILE`), `DARTNODE_API_TOKEN` override, and automatic OAuth refresh-token rotation persistence.
 - **Interactive & CI-ready** — Guided prompts and cost previews in TTY, strict `--yes` / `--non-interactive` guards for destructive or billable actions, `table` / `json` / `quiet` outputs, structured exit codes, and dynamic shell completions (`bash`, `zsh`, `fish`, `powershell`).
@@ -12,13 +16,13 @@ Official-grade, interactive & automation-ready TypeScript CLI (`dartnode`) for D
 ## Installation
 
 ```bash
-npm install -g @xixu-me/dartnode-cli
+npm install -g @dartnode/cli
 ```
 
 Or run directly without global installation:
 
 ```bash
-npx @xixu-me/dartnode-cli --help
+npx @dartnode/cli --help
 ```
 
 Requires **Node.js >= 20.17.0** (works on Linux, macOS, and Windows).

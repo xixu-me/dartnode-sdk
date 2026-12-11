@@ -2,7 +2,7 @@
  * Webhook receiver using Node's built-in `http` module + SDK signature verification.
  */
 import { createServer } from 'node:http';
-import { constructWebhookEvent, WebhookVerificationError } from '@xixu-me/dartnode-sdk';
+import { constructWebhookEvent, WebhookVerificationError } from '@dartnode/sdk';
 
 const WEBHOOK_SECRET = process.env.DARTNODE_WEBHOOK_SECRET ?? 'whsec_replace_me';
 

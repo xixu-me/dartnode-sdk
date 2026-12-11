@@ -1,9 +1,5 @@
 import { Command } from 'commander';
-import {
-  INVOICE_STATUS_FILTERS,
-  type Invoice,
-  type InvoiceStatusFilter,
-} from '@xixu-me/dartnode-sdk';
+import { INVOICE_STATUS_FILTERS, type Invoice, type InvoiceStatusFilter } from '@dartnode/sdk';
 import { parsePositiveInt, type CliContext } from '../context.js';
 import { CliError, ExitCode } from '../errors.js';
 import {

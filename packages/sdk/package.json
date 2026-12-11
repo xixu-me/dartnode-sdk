@@ -1,0 +1,70 @@
+{
+  "name": "@dartnode/sdk",
+  "version": "1.0.0",
+  "description": "Production-grade, zero-dependency TypeScript SDK for the DartNode REST API (v1): compute, power, console, config, networking/rDNS, billing, deploy, webhooks and OAuth 2.0.",
+  "keywords": [
+    "dartnode",
+    "sdk",
+    "api",
+    "vps",
+    "cloud",
+    "compute",
+    "typescript",
+    "rest"
+  ],
+  "license": "MIT",
+  "author": "xixu-me",
+  "homepage": "https://github.com/xixu-me/dartnode-sdk/tree/main/packages/sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xixu-me/dartnode-sdk.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/xixu-me/dartnode-sdk/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "clean": "node -e \"const fs = require('node:fs'); fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('coverage', { recursive: true, force: true });\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "lint": "eslint .",
+    "format": "prettier --write --ignore-path ../../.prettierignore .",
+    "format:check": "prettier --check --ignore-path ../../.prettierignore .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check:package": "publint && attw --pack .",
+    "verify": "npm run format:check && npm run typecheck && npm run lint && npm run test:coverage && npm run build && npm run check:package",
+    "prepublishOnly": "npm run verify"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

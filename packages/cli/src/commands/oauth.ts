@@ -5,7 +5,7 @@ import {
   DEFAULT_AUTHORIZE_URL,
   redactToken,
   SCOPES,
-} from '@xixu-me/dartnode-sdk';
+} from '@dartnode/sdk';
 import { assertValidProfileName } from '../config/store.js';
 import type { CliContext } from '../context.js';
 import { CliError, ExitCode } from '../errors.js';

@@ -3,7 +3,7 @@ coverage/
 node_modules/
 package-lock.json
 *.tgz
-packages/cli/dist/
-packages/cli/coverage/
-packages/cli/node_modules/
-packages/cli/package-lock.json
+packages/*/dist/
+packages/*/coverage/
+packages/*/node_modules/
+packages/*/package-lock.json

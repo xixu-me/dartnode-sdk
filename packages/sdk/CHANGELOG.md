@@ -1,21 +1,15 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to `@dartnode/sdk` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [1.0.1] - 2026-12-11
-
-### Changed
-
-- Enabled npm OIDC Trusted Publishing with provenance attestation in `.github/workflows/release.yml` (Node 24, `actions/setup-node@v6`, no long-lived `NPM_TOKEN`).
-- Upgraded GitHub Actions workflows to `actions/checkout@v5` and `actions/setup-node@v6`.
 
 ## [1.0.0] - 2026-12-11
 
 ### Added
 
+- Initial release of `@dartnode/sdk` as an independent package in the DartNode TypeScript monorepo.
 - Full coverage of all public DartNode REST API v1 endpoints:
   - Account (`GET /v1/account`)
   - Cloud Compute (`GET /v1/compute`, `GET /v1/compute/{sid}`, `POST /v1/compute/{sid}/power`, `POST /v1/compute/{sid}/console/vnc`, `GET /v1/compute/{sid}/config`, `PATCH /v1/compute/{sid}/hostname`, `POST /v1/compute/{sid}/reinstall`, `POST /v1/compute/{sid}/reset-password`)
