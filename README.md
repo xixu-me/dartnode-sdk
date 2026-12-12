@@ -1,5 +1,7 @@
 # DartNode TypeScript SDK & CLI
 
+[![@dartnode/sdk](https://img.shields.io/npm/v/%40dartnode%2Fsdk?label=%40dartnode%2Fsdk)](https://www.npmjs.com/package/@dartnode/sdk)
+[![@dartnode/cli](https://img.shields.io/npm/v/%40dartnode%2Fcli?label=%40dartnode%2Fcli)](https://www.npmjs.com/package/@dartnode/cli)
 [![CI](https://github.com/xixu-me/dartnode-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/xixu-me/dartnode-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/xixu-me/dartnode-sdk/blob/main/LICENSE)
 

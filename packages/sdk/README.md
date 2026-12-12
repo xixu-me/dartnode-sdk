@@ -270,14 +270,16 @@ const client = new DartNode({ tokenProvider });
 
 ## Examples
 
-TypeScript examples are available in [`examples/`](https://github.com/xixu-me/dartnode-sdk/tree/main/examples):
+TypeScript examples are available in [`packages/sdk/examples/`](https://github.com/xixu-me/dartnode-sdk/tree/main/packages/sdk/examples):
 
-- [`examples/quickstart.ts`](https://github.com/xixu-me/dartnode-sdk/blob/main/examples/quickstart.ts) — Account profile, credit balance, and paginated VM listing with hooks
-- [`examples/deploy-and-rdns.ts`](https://github.com/xixu-me/dartnode-sdk/blob/main/examples/deploy-and-rdns.ts) — Catalog browsing, cost estimate, VM deploy, readiness polling, and rDNS
-- [`examples/webhook-server.ts`](https://github.com/xixu-me/dartnode-sdk/blob/main/examples/webhook-server.ts) — Native Node HTTP server verifying webhook signatures and narrowing event types
-- [`examples/oauth-flow.ts`](https://github.com/xixu-me/dartnode-sdk/blob/main/examples/oauth-flow.ts) — End-to-end OAuth 2.0 flow with automatic token refresh
+- [`examples/quickstart.ts`](https://github.com/xixu-me/dartnode-sdk/blob/main/packages/sdk/examples/quickstart.ts) — Account profile, credit balance, and paginated VM listing with hooks
+- [`examples/deploy-and-rdns.ts`](https://github.com/xixu-me/dartnode-sdk/blob/main/packages/sdk/examples/deploy-and-rdns.ts) — Catalog browsing, cost estimate, VM deploy, readiness polling, and rDNS
+- [`examples/webhook-server.ts`](https://github.com/xixu-me/dartnode-sdk/blob/main/packages/sdk/examples/webhook-server.ts) — Native Node HTTP server verifying webhook signatures and narrowing event types
+- [`examples/oauth-flow.ts`](https://github.com/xixu-me/dartnode-sdk/blob/main/packages/sdk/examples/oauth-flow.ts) — End-to-end OAuth 2.0 flow with automatic token refresh
 
 ## Development
+
+Run from `packages/sdk` (or pass `-w @dartnode/sdk` from the monorepo root):
 
 ```bash
 npm run typecheck      # Type-check src, tests, and examples

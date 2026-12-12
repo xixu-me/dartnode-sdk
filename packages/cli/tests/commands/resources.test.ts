@@ -1,3 +1,5 @@
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ExitCode } from '../../src/index.js';
 import {
@@ -608,5 +610,145 @@ describe('CLI resource commands (100% SDK coverage)', () => {
       expect(comp.stdout).toContain('rdns');
     }
     expect((await execCli(['completion', 'tcsh'])).code).toBe(ExitCode.USAGE);
+  });
+
+  it('webhooks: get, live events, interactive create, update/delete guards, file/stdin payloads, and human sign output', async () => {
+    const tmp = createTempStore();
+    cleanups.push(tmp.cleanup);
+
+    const payloadPath = join(tmp.dir, 'webhook-payload.json');
+    const payload = '{"id":"evt_file_1","type":"invoice.paid"}';
+    writeFileSync(payloadPath, payload, 'utf8');
+
+    const { fetch } = createMockFetch([
+      okJson({
+        webhook: {
+          id: 'wh_abc',
+          name: 'Billing Hook',
+          url: 'https://example.com/billing',
+          events: ['invoice.paid'],
+        },
+      }),
+      okJson({ event_types: { 'invoice.paid': 'Triggered when an invoice is paid' } }),
+      okJson({ webhook: { id: 42, secret: 'whsec_interactive_1' } }),
+      okJson({ webhook: { id: 42, url: 'https://example.com/v2', events: ['*'] } }),
+    ]);
+
+    // `webhooks get` with string ID
+    const detail = await execCli(['webhooks', 'get', 'wh_abc'], { fetch, env: ENV });
+    expect(detail.code).toBe(ExitCode.SUCCESS);
+    expect(detail.stdout).toContain('Billing Hook');
+
+    // `webhooks events` (live API mode)
+    const liveEvents = await execCli(['webhooks', 'events'], { fetch, env: ENV });
+    expect(liveEvents.code).toBe(ExitCode.SUCCESS);
+    expect(liveEvents.stdout).toContain('invoice.paid');
+
+    // `webhooks create` validation in non-interactive mode
+    expect((await execCli(['webhooks', 'create'], { fetch, env: ENV })).code).toBe(ExitCode.USAGE);
+
+    // `webhooks create` interactive wizard: empty events rejected, then valid flow succeeds
+    const emptyEventsWizard = await execCli(['webhooks', 'create'], {
+      fetch,
+      env: ENV,
+      interactive: true,
+      prompts: createScriptedPrompts({
+        inputs: ['Alerts', 'https://example.com/alerts'],
+        checkboxes: [[]],
+      }),
+    });
+    expect(emptyEventsWizard.code).toBe(ExitCode.USAGE);
+
+    const validWizard = await execCli(['webhooks', 'create'], {
+      fetch,
+      env: ENV,
+      interactive: true,
+      prompts: createScriptedPrompts({
+        inputs: ['Alerts', 'https://example.com/alerts'],
+        checkboxes: [['*']],
+      }),
+    });
+    expect(validWizard.code).toBe(ExitCode.SUCCESS);
+    expect(validWizard.stdout).toContain('whsec_interactive_1');
+
+    // `webhooks update` validation + url/event update
+    expect((await execCli(['webhooks', 'update', '42'], { fetch, env: ENV })).code).toBe(
+      ExitCode.USAGE,
+    );
+    const updated = await execCli(
+      ['webhooks', 'update', '42', '--url', 'https://example.com/v2', '--event', '*'],
+      { fetch, env: ENV },
+    );
+    expect(updated.code).toBe(ExitCode.SUCCESS);
+
+    // `webhooks delete` blocked without `--yes` in non-interactive mode
+    expect((await execCli(['webhooks', 'delete', '42'], { fetch, env: ENV })).code).toBe(
+      ExitCode.USAGE,
+    );
+
+    // `webhooks sign` / `verify` input validation & file payload + interactive secret + human output
+    expect(
+      (
+        await execCli([
+          'webhooks',
+          'sign',
+          '--payload',
+          payload,
+          '--payload-file',
+          payloadPath,
+          '--secret',
+          'whsec_xyz',
+        ])
+      ).code,
+    ).toBe(ExitCode.USAGE);
+
+    expect((await execCli(['webhooks', 'sign', '--payload', payload], { env: {} })).code).toBe(
+      ExitCode.USAGE,
+    );
+
+    expect(
+      (
+        await execCli(['webhooks', 'sign', '--payload-file', join(tmp.dir, 'missing.json')], {
+          env: { DARTNODE_WEBHOOK_SECRET: 'whsec_xyz' },
+        })
+      ).code,
+    ).toBe(ExitCode.USAGE);
+
+    expect(
+      (
+        await execCli(['webhooks', 'sign'], {
+          env: { DARTNODE_WEBHOOK_SECRET: 'whsec_xyz' },
+          readStdin: async () => Buffer.alloc(0),
+        })
+      ).code,
+    ).toBe(ExitCode.USAGE);
+
+    const ts = String(Math.floor(Date.now() / 1000));
+    const humanSigned = await execCli(
+      ['webhooks', 'sign', '--payload-file', payloadPath, '--timestamp', ts],
+      {
+        interactive: true,
+        prompts: createScriptedPrompts({ passwords: ['whsec_xyz'] }),
+      },
+    );
+    expect(humanSigned.code).toBe(ExitCode.SUCCESS);
+    expect(humanSigned.stdout).toContain('X-DartNode-Signature');
+    const sigMatch = humanSigned.stdout.match(/v1=[0-9a-f]{64}/);
+    expect(sigMatch).not.toBeNull();
+
+    const verifiedFromFile = await execCli([
+      'webhooks',
+      'verify',
+      '--payload-file',
+      payloadPath,
+      '--signature',
+      sigMatch![0],
+      '--timestamp',
+      ts,
+      '--secret',
+      'whsec_xyz',
+    ]);
+    expect(verifiedFromFile.code).toBe(ExitCode.SUCCESS);
+    expect(verifiedFromFile.stdout).toContain('valid');
   });
 });
