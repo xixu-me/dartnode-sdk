@@ -10,7 +10,14 @@
  *   DARTNODE_OAUTH_CODE=dnc_... \
  *   node examples/oauth-flow.ts
  */
-import { DartNode, DartNodeOAuth, type OAuthTokens } from '@dartnode/sdk';
+import {
+  AuthenticationError,
+  DartNode,
+  DartNodeAPIError,
+  DartNodeError,
+  DartNodeOAuth,
+  type OAuthTokens,
+} from '@dartnode/sdk';
 
 async function oauthExample() {
   const oauth = new DartNodeOAuth({
@@ -60,6 +67,14 @@ async function oauthExample() {
 }
 
 oauthExample().catch((err: unknown) => {
-  console.error(err);
+  if (err instanceof AuthenticationError) {
+    console.error('OAuth authentication failed. Verify your client credentials and token.');
+  } else if (err instanceof DartNodeAPIError) {
+    console.error('DartNode API request failed during OAuth flow.');
+  } else if (err instanceof DartNodeError) {
+    console.error('OAuth configuration or validation error.');
+  } else {
+    console.error('OAuth example failed with an unexpected error.');
+  }
   process.exitCode = 1;
 });

@@ -383,6 +383,15 @@ export const CONFIG_SETTABLE_KEYS = Object.freeze([
 
 export type ConfigSettableKey = (typeof CONFIG_SETTABLE_KEYS)[number];
 
+/** Strips trailing `/` characters in linear time without regex backtracking. */
+export function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return end === value.length ? value : value.slice(0, end);
+}
+
 /** Validates and normalizes an http(s) base URL string. */
 export function validateBaseUrl(value: string): string {
   const trimmed = value.trim();
@@ -397,7 +406,7 @@ export function validateBaseUrl(value: string): string {
       ExitCode.USAGE,
     );
   }
-  return trimmed.replace(/\/+$/, '');
+  return stripTrailingSlashes(trimmed);
 }
 
 /** Parses and validates a CLI `config set <key> <value>` pair. */

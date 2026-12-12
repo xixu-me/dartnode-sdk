@@ -12,6 +12,7 @@ import {
   ConfigStore,
   DEFAULT_PROFILE,
   resolveConfigPath,
+  stripTrailingSlashes,
   type OutputFormat,
   type ProfileConfig,
 } from './config/store.js';
@@ -210,12 +211,12 @@ export class CliContext {
   /** Resolves credentials & base URL with deterministic precedence. */
   resolveAuth(overrideToken?: string): ResolvedAuth {
     const { name: profileName, profile } = this.getActiveProfile();
-    const baseUrl = (
+    const baseUrl = stripTrailingSlashes(
       this.globalOptions.baseUrl?.trim() ||
-      this.env.DARTNODE_BASE_URL?.trim() ||
-      profile.baseUrl?.trim() ||
-      DEFAULT_BASE_URL
-    ).replace(/\/+$/, '');
+        this.env.DARTNODE_BASE_URL?.trim() ||
+        profile.baseUrl?.trim() ||
+        DEFAULT_BASE_URL,
+    );
 
     const explicit = (overrideToken ?? this.globalOptions.token)?.trim();
     if (explicit) {

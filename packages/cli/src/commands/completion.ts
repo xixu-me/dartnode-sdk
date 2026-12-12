@@ -34,6 +34,10 @@ function escapePosixSingle(value: string): string {
   return `'${value.replace(/'/g, "'\\''")}'`;
 }
 
+function escapeZshDescribe(value: string): string {
+  return value.replace(/\\/g, '\\\\').replace(/:/g, '\\:');
+}
+
 function escapeFishSingle(value: string): string {
   return `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 }
@@ -121,7 +125,7 @@ function generateZsh(root: CommandNode): string {
   const topLines = root.subcommands
     .flatMap((c) =>
       expandNames(c).map(
-        (name) => `    ${escapePosixSingle(`${name}:${c.description.replace(/:/g, '\\:')}`)}`,
+        (name) => `    ${escapePosixSingle(`${name}:${escapeZshDescribe(c.description)}`)}`,
       ),
     )
     .join('\n');
@@ -133,7 +137,7 @@ function generateZsh(root: CommandNode): string {
       const subs = cmd.subcommands
         .flatMap((s) =>
           expandNames(s).map((name) =>
-            escapePosixSingle(`${name}:${s.description.replace(/:/g, '\\:')}`),
+            escapePosixSingle(`${name}:${escapeZshDescribe(s.description)}`),
           ),
         )
         .join(' ');
@@ -152,7 +156,7 @@ function generateZsh(root: CommandNode): string {
           const nested = sub.subcommands
             .flatMap((n) =>
               expandNames(n).map((name) =>
-                escapePosixSingle(`${name}:${n.description.replace(/:/g, '\\:')}`),
+                escapePosixSingle(`${name}:${escapeZshDescribe(n.description)}`),
               ),
             )
             .join(' ');

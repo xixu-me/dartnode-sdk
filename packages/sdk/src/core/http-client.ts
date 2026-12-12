@@ -32,6 +32,7 @@ import {
   isPlainObject,
   joinURL,
   sleep,
+  stripTrailingSlashes,
   toHeaders,
   type QueryParams,
 } from './utils.js';
@@ -207,7 +208,7 @@ export class HttpClient {
     };
     assertValidMaxRetries(retry.maxRetries);
 
-    const baseURL = (options.baseURL ?? DEFAULT_BASE_URL).replace(/\/+$/, '');
+    const baseURL = stripTrailingSlashes(options.baseURL ?? DEFAULT_BASE_URL);
     try {
       new URL(baseURL);
     } catch {

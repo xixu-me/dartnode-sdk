@@ -86,6 +86,24 @@ export function path(strings: TemplateStringsArray, ...values: (string | number)
   }, '');
 }
 
+/** Strips trailing `/` characters in linear time without regex backtracking. */
+export function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return end === value.length ? value : value.slice(0, end);
+}
+
+/** Strips leading `/` characters in linear time without regex backtracking. */
+export function stripLeadingSlashes(value: string): string {
+  let start = 0;
+  while (start < value.length && value.charCodeAt(start) === 47) {
+    start += 1;
+  }
+  return start === 0 ? value : value.slice(start);
+}
+
 /**
  * Joins a base URL and a relative API path, enforcing that the resulting URL
  * stays strictly within `baseURL`'s origin and path prefix (preventing SSRF
@@ -100,12 +118,12 @@ export function joinURL(baseURL: string, urlPath: string): string {
     );
   }
 
-  const normalizedBase = baseURL.replace(/\/+$/, '');
+  const normalizedBase = stripTrailingSlashes(baseURL);
   const base = new URL(`${normalizedBase}/`);
-  const relative = trimmed.replace(/^\/+/, '');
+  const relative = stripLeadingSlashes(trimmed);
   const resolved = new URL(relative, base);
 
-  const basePathNoSlash = base.pathname.replace(/\/+$/, '');
+  const basePathNoSlash = stripTrailingSlashes(base.pathname);
   const withinPrefix =
     basePathNoSlash === '' ||
     resolved.pathname === basePathNoSlash ||
@@ -115,7 +133,7 @@ export function joinURL(baseURL: string, urlPath: string): string {
     throw new DartNodeValidationError('path', `resolved path escapes baseURL "${normalizedBase}".`);
   }
 
-  return resolved.toString().replace(/\/+$/, '') === normalizedBase
+  return stripTrailingSlashes(resolved.toString()) === normalizedBase
     ? normalizedBase + resolved.search
     : resolved.toString();
 }
