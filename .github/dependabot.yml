@@ -24,6 +24,18 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
+    ignore:
+      # TypeScript 7 is not yet supported by typescript-eslint (~6.0 pinned)
+      - dependency-name: 'typescript'
+        update-types:
+          - 'version-update:semver-major'
+      # commander@15 and @inquirer/prompts@9 drop Node 20 (@dartnode/cli supports >=20.17.0)
+      - dependency-name: 'commander'
+        update-types:
+          - 'version-update:semver-major'
+      - dependency-name: '@inquirer/prompts'
+        update-types:
+          - 'version-update:semver-major'
 
   - package-ecosystem: 'github-actions'
     directory: '/'
